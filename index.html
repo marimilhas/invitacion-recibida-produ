@@ -39,7 +39,7 @@
     }
 
     html {
-      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 70px)
+      scroll-padding-top: env(safe-area-inset-top, 0px)
     }
 
     body {
@@ -554,6 +554,18 @@
       color: #ff8a9b
     }
 
+    .tag a {
+      text-decoration: underline;
+      text-decoration-color: #ff8a9b66;
+      text-underline-offset: 3px;
+      transition: .15s
+    }
+
+    .tag a:hover {
+      color: #fff;
+      text-decoration-color: #fff
+    }
+
     .scene h3 {
       font-size: 27px;
       line-height: 1.18;
@@ -655,13 +667,13 @@
 
     form {
       background: #fff;
-      border-radius: 26px;
-      padding: clamp(20px, 4vw, 34px);
+      border-radius: 22px;
+      padding: clamp(18px, 3vw, 24px);
       box-shadow: 0 20px 50px #33292f14
     }
 
     .field {
-      margin-bottom: 22px
+      margin-bottom: 16px
     }
 
     .field label,
@@ -669,13 +681,13 @@
       display: block;
       font-weight: 800;
       font-size: 14px;
-      margin-bottom: 9px
+      margin-bottom: 6px
     }
 
     .sub {
       font-size: 12px;
       color: var(--muted);
-      margin: -4px 0 10px
+      margin: -2px 0 8px
     }
 
     .req {
@@ -687,8 +699,9 @@
       width: 100%;
       border: 1.5px solid #e4d6d8;
       border-radius: 8px;
-      padding: 14px;
+      padding: 10px 12px;
       font: inherit;
+      font-size: 13px;
       background: #fff;
       color: var(--ink);
       outline: none;
@@ -701,10 +714,66 @@
       box-shadow: 0 0 0 4px #b80a2620
     }
 
+    input::placeholder,
+    select:invalid {
+      color: var(--muted);
+      opacity: 1
+    }
+
+    select option {
+      color: var(--ink)
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 36px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%237a6d72' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center
+    }
+
     .chips {
       display: flex;
-      gap: 9px;
+      gap: 10px;
       flex-wrap: wrap
+    }
+
+    .chips-col {
+      flex-direction: column;
+      gap: 0
+    }
+
+    .chips-col .chip span {
+      padding: 1px 0;
+      line-height: 1.25;
+      border: 0;
+      border-radius: 0;
+      align-items: center;
+      gap: 8px
+    }
+
+    .chips-col .chip span::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      border: 1.5px solid #cbb8bc;
+      border-radius: 4px;
+      transition: .15s
+    }
+
+    .chips-col .chip span:hover::before {
+      border-color: var(--muted)
+    }
+
+    .chips-col .chip input:checked+span {
+      transform: none
+    }
+
+    .chips-col .chip input:checked+span::before {
+      border-color: var(--red);
+      background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M1.5 5.2 4.5 8 10.5 2'/%3E%3C/svg%3E") center/11px no-repeat
     }
 
     .chip {
@@ -719,24 +788,22 @@
 
     .chip span {
       display: inline-flex;
-      padding: 10px 16px;
+      padding: 8px 13px;
       border: 1.5px solid #e4d6d8;
       border-radius: 8px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       transition: .15s
     }
 
     .chip span:hover {
-      border-color: var(--red)
+      border-color: var(--muted)
     }
 
     .chip input:checked+span {
-      background: var(--red);
-      color: #fff;
       border-color: var(--red);
-      transform: scale(1.04)
+      transform: scale(1.02)
     }
 
     .chip input:focus-visible+span {
@@ -755,7 +822,8 @@
     .submit {
       width: 100%;
       justify-content: center;
-      font-size: 16px
+      padding: 12px 20px;
+      font-size: 14px
     }
 
     .submit:disabled {
@@ -1001,7 +1069,7 @@
             ustedes!</p>
           <div class="actions" style="margin-top:26px"><button class="btn btn-red" id="actionBtn"
               type="button">¡Acción!</button><a class="btn btn-line" href="#confirmar"><span>Confirmar<span
-                  class="long"> asistencia</span> ↗</span></a></div>
+                  class="long"> asistencia</span></span></a></div>
         </div>
         <div class="stage">
           <div class="board-wrap" id="boardWrap" role="button" tabindex="0" aria-label="Hacer sonar la claqueta">
@@ -1054,7 +1122,9 @@
           <article class="scene" data-n="01">
             <div class="mini"></div>
             <div class="in-b">
-              <div class="tag">14:00 hs · UTN FRC</div>
+              <div class="tag">14:00 hs · <a target="_blank" rel="noopener"
+                  href="https://www.google.com/maps/search/?api=1&query=UTN+Facultad+Regional+C%C3%B3rdoba">UTN FRC
+                  ↗</a> · SALA AGUSTÍN TOSCO</div>
               <h3>Presentación de Produ</h3>
               <p>Presentamos el proyecto final de la carrera. ¡Pasá a escucharnos!</p><small>Dura entre 1 hora y 1 hora
                 y cuarto, con preguntas y devolución.</small>
@@ -1063,7 +1133,9 @@
           <article class="scene" data-n="02">
             <div class="mini"></div>
             <div class="in-b">
-              <div class="tag">Después de rendir · UTN</div>
+              <div class="tag">Después de rendir · <a target="_blank" rel="noopener"
+                  href="https://www.google.com/maps/search/?api=1&query=UTN+Facultad+Regional+C%C3%B3rdoba">UTN FRC
+                  ↗</a></div>
               <h3>Después de rendir</h3>
               <p>¡Se terminó la espera! Huevos, harina y todo lo que se venga. ¡Ahora sí, somos ingenieros!</p>
             </div>
@@ -1083,8 +1155,8 @@
             <div class="in-b">
               <div class="tag">Casa de Juli · Cuando quieras</div>
               <h3>Seguimos festejando</h3>
-              <p>Seguimos en casa con comida, bebida y música. Vení cuando puedas, ¡la fiesta sigue hasta que salga el
-                sol!</p>
+              <p>Seguimos en casa con comida y música. Vení cuando puedas, ¡la fiesta sigue hasta que salga el
+                sol!</p><small>Traé lo que quieras tomar.</small>
             </div>
           </article>
         </div>
@@ -1111,7 +1183,7 @@
         <form id="rsvp">
           <div class="field"><label for="fullname">Nombre y apellido <span class="req">*</span></label><input
               type="text" id="fullname" autocomplete="name" required placeholder="Tu nombre completo"></div>
-          <div class="field"><span class="legend">¿Quiénes te invitaron? <span class="req">*</span></span>
+          <div class="field"><span class="legend">¿Quién te invitó? <span class="req">*</span></span>
             <div class="sub">Podés seleccionar más de uno.</div>
             <div class="chips">
               <label class="chip"><input type="checkbox" name="invitedBy" value="Juli"><span>Juli</span></label><label
@@ -1138,7 +1210,7 @@
           <div class="field"><span class="legend">¿A qué partes de la recibida vas a venir? <span
                 class="req">*</span></span>
             <div class="sub">Elegí todas las que quieras. Al menos una.</div>
-            <div class="chips">
+            <div class="chips chips-col">
               <label class="chip"><input type="checkbox" name="activities"
                   value="Presentación de Produ"><span>Presentación · 14:00 hs</span></label><label class="chip"><input
                   type="checkbox" name="activities" value="Después de rendir y caravana"><span>Después de rendir y
@@ -1146,7 +1218,7 @@
                   value="Festejo en casa de Juli"><span>Festejo en casa de Juli</span></label>
             </div>
           </div>
-          <button class="btn btn-red submit" type="submit" id="submitBtn">Enviar confirmación ↗</button>
+          <button class="btn btn-red submit" type="submit" id="submitBtn">Enviar confirmación</button>
           <div class="status" id="status" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -1227,7 +1299,7 @@
         }
         form.reset(); ow.classList.remove('show'); oi.required = false; window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => clap(true), 600);
       } catch (err) { say('No pudimos enviar la respuesta. Probá de nuevo o avisale a quien te invitó.', 'err') }
-      finally { btn.disabled = false; btn.textContent = 'Enviar confirmación ↗' }
+      finally { btn.disabled = false; btn.textContent = 'Enviar confirmación' }
     });
   </script>
 </body>
